@@ -7,7 +7,6 @@ import { updateAgendaCache } from '../common/agenda/cache/updateAgendaCache'
 import { refreshSingleFile, updateListDirCache } from '../common/agenda/cache/updateListDirCache'
 import { rescheduleNotifications } from '../common/agenda/notifications/schedule'
 import { now } from '../common/date'
-import { destr } from 'destr'
 import {
   expandRepeats,
   replaceRepeatsWithNext,
@@ -121,8 +120,14 @@ export const useAgendaStore = defineStore('agenda', {
     serializer: {
       serialize: JSON.stringify,
       deserialize: (value: string): StateTree => {
-        const parsed: StateTree = destr(value)
-        if (parsed.storeVersion == null || parsed.storeVersion < CURRENT_STORE_VERSION) {
+        let parsed: StateTree | null
+        try {
+          parsed = JSON.parse(value)
+        } catch {
+          console.log('Invalid stored state, discarding')
+          return getDefaultState()
+        }
+        if (parsed?.storeVersion == null || parsed.storeVersion < CURRENT_STORE_VERSION) {
           console.log('Old store version, discarding')
           return getDefaultState()
         }
