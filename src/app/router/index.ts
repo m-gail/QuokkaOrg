@@ -5,12 +5,14 @@ import IndexPage from '../pages/Index/IndexPage.vue'
 import SettingsPage from '../pages/Settings/SettingsPage.vue'
 import UpcomingPage from '../pages/Upcoming/UpcomingPage.vue'
 import NewPage from '../pages/New/NewPage.vue'
+import EventSearchPage from '../pages/EventSearch/EventSearchPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', component: IndexPage },
     { path: '/upcoming', component: UpcomingPage },
+    { path: '/upcoming/search', component: EventSearchPage },
     {
       path: '/calendar/month/:month',
       component: CalendarPage,

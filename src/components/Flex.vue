@@ -8,6 +8,8 @@ const props = withDefaults(
     class?: string
     gap?: string
     center?: boolean
+    alignCenter?: boolean
+    justifyCenter?: boolean
     padding?: string
     fillParent?: boolean
   }>(),
@@ -24,7 +26,9 @@ const classes = computed(() =>
   cls([
     'flex',
     props.col && 'col',
-    props.center && 'center',
+    props.center && 'align-center justify-center',
+    props.alignCenter && 'align-center',
+    props.justifyCenter && 'justify-center',
     props.fillParent && 'fill-parent',
     props.class,
   ]),
@@ -45,8 +49,11 @@ const style = computed(() => ({
   display: flex;
 }
 
-.center {
+.align-center {
   align-items: center;
+}
+
+.justify-center {
   justify-content: center;
 }
 

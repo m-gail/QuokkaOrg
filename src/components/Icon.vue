@@ -4,7 +4,7 @@ import { type Component } from 'vue'
 const { icon, size = 'tiny' } = defineProps<{
   icon?: Component
   size?: 'tiny'
-  color?: 'primary'
+  color?: 'primary' | 'secondary'
 }>()
 </script>
 

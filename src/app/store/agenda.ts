@@ -8,7 +8,11 @@ import { refreshSingleFile, updateListDirCache } from '../common/agenda/cache/up
 import { rescheduleNotifications } from '../common/agenda/notifications/schedule'
 import { now } from '../common/date'
 import { destr } from 'destr'
-import { expandRepeats } from '@/org/repeat/expandRepeats'
+import {
+  expandRepeats,
+  replaceRepeatsWithNext,
+  type AgendaExpandFilter,
+} from '@/org/repeat/repeats'
 
 type AgendaStore = {
   listDirCache: ListDirCache | null
@@ -36,9 +40,16 @@ export const useAgendaStore = defineStore('agenda', {
   state: () => getDefaultState(),
   getters: {
     getAgenda: (state) => {
-      return (filters: AgendaFilter) => {
+      return (filters: AgendaExpandFilter) => {
         return sortAgenda(
           filterAgenda(expandRepeats(state.agendaCache.cachedAgenda, filters), filters),
+        )
+      }
+    },
+    getSearchAgenda: (state) => {
+      return (filters: AgendaFilter) => {
+        return sortAgenda(
+          filterAgenda(replaceRepeatsWithNext(state.agendaCache.cachedAgenda, now()), filters),
         )
       }
     },

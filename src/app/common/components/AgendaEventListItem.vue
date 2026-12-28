@@ -10,18 +10,13 @@ import { ref } from 'vue'
 import { dateFromEvent, formatDate } from '../date'
 import MoreHorizIcon from '@/components/icons/MoreHorizIcon.vue'
 import Icon from '@/components/Icon.vue'
+import { getBreadcrumbs } from '../agenda/helper'
 
 const { event, defaultShowIntermediateBreadcrumbs = true } = defineProps<{
   event: AgendaEvent
   defaultShowIntermediateBreadcrumbs?: boolean
 }>()
 const showDetails = ref(defaultShowIntermediateBreadcrumbs)
-
-function getFileBasename(event: AgendaEvent) {
-  const path = event.fileRelativePath.split('/')
-  const filename = path[path.length - 1]
-  return filename.replace(/\.org$/, '')
-}
 
 function getUrgencyText(urgency: Urgency) {
   switch (urgency) {
@@ -51,7 +46,7 @@ function getUrgencyColor(urgency: Urgency) {
     <ButtonBase @click="showDetails = !showDetails">
       <Flex gap="5" col>
         <Breadcrumbs
-          :breadcrumbs="[getFileBasename(event), ...event.breadcrumbs]"
+          :breadcrumbs="getBreadcrumbs(event)"
           :show-intermediate="showDetails" />
         <Flex gap="4">
           <Text

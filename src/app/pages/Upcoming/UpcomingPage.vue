@@ -12,6 +12,7 @@ import AlarmOnIcon from '@/components/icons/AlarmOnIcon.vue'
 import AllInboxIcon from '@/components/icons/AllInboxIcon.vue'
 import AssignmentLateIcon from '@/components/icons/AssignmentLateIcon.vue'
 import FilterIcon from '@/components/icons/FilterIcon.vue'
+import SearchIcon from '@/components/icons/SearchIcon.vue'
 import LoadingSpinner from '@/components/LoadingSpinner.vue'
 import MenuButton from '@/components/MenuButton.vue'
 import MenuItem from '@/components/MenuItem.vue'
@@ -49,6 +50,7 @@ onMounted(async () => {
   <PageHeader>
     <PageTitle>{{ formatDate(startDate) }} - {{ formatDate(endDate) }}</PageTitle>
     <LoadingSpinner v-if="agendaStore.updating" :value="agendaStore.progressEstimate" />
+    <Button type="clear" :icon="SearchIcon" @click="router.push('/upcoming/search')" />
     <MenuButton>
       <template #button>
         <Button type="clear" :icon="FilterIcon" />

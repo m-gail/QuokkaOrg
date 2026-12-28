@@ -1,4 +1,4 @@
-import { expandRepeats } from '@/org/repeat/expandRepeats'
+import { expandRepeats } from '@/org/repeat/repeats'
 import type { Agenda, AgendaEvent } from '@/org/types'
 import {
   LocalNotifications,
@@ -6,6 +6,7 @@ import {
   type PendingLocalNotificationSchema,
 } from '@capacitor/local-notifications'
 import { dateFromEvent, getNextDay, getNextMonth, getPreviousDay, now } from '../../date'
+import { generateInternalId } from '../helper'
 
 type SchedulableEvent = AgendaEvent & {
   internalId: string
@@ -84,8 +85,4 @@ function mapToNotification(
       at: getPreviousDay(dateFromEvent(schedulableEvent.date, schedulableEvent.time)),
     },
   }
-}
-
-function generateInternalId(agendaEvent: AgendaEvent, date: string) {
-  return `${date}_${agendaEvent.time ?? 'NOTIME'}_${agendaEvent.breadcrumbs.join('_')}_${agendaEvent.fileRelativePath}`
 }

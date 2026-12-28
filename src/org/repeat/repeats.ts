@@ -6,11 +6,16 @@ import {
   getNextWeek,
   getNextYear,
 } from '@/app/common/date'
-import type { AgendaFilter } from '../filter/filterAgenda'
+import { filterAgenda, type AgendaDayFilter, type AgendaEventFilter } from '../filter/filterAgenda'
 import { mergeAgendas } from '../merge'
 import type { Agenda, AgendaRepeat } from '../types'
 
-export function expandRepeats(fullAgenda: Agenda, filter: AgendaFilter): Agenda {
+export type AgendaExpandFilter = {
+  dayFilter: AgendaDayFilter
+  eventFilter?: AgendaEventFilter
+}
+
+export function expandRepeats(fullAgenda: Agenda, filter: AgendaExpandFilter): Agenda {
   let filteredAgenda = fullAgenda
   for (const day of fullAgenda.days) {
     const date = dateFromEvent(day.date)
@@ -34,6 +39,27 @@ export function expandRepeats(fullAgenda: Agenda, filter: AgendaFilter): Agenda 
           })
         }
       }
+    }
+  }
+  return filteredAgenda
+}
+
+export function replaceRepeatsWithNext(fullAgenda: Agenda, now: Date): Agenda {
+  let filteredAgenda = filterAgenda(fullAgenda, {
+    eventFilter: (event) => event.repeat === undefined,
+  })
+  for (const day of fullAgenda.days) {
+    for (const event of day.events) {
+      if (event.repeat === undefined) {
+        continue
+      }
+      let currentTimeStamp = dateFromEvent(day.date, event.time)
+      while (currentTimeStamp < now) {
+        currentTimeStamp = nextTimeStamp(currentTimeStamp, event.repeat)
+      }
+      filteredAgenda = mergeAgendas(filteredAgenda, {
+        days: [{ date: formatIsoDate(currentTimeStamp), events: [event] }],
+      })
     }
   }
   return filteredAgenda
