@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AgendaView from '@/app/common/components/AgendaView.vue'
-import { formatDate, getDateRange, now } from '@/org/date'
+import { formatDateShort, getDateRange, now } from '@/org/date'
 import { useAgendaStore } from '@/app/store/agenda'
 import { useSettingsStore } from '@/app/store/settings'
 import Button from '@/components/Button.vue'
@@ -48,7 +48,7 @@ onMounted(async () => {
 
 <template>
   <PageHeader>
-    <PageTitle>{{ formatDate(startDate) }} - {{ formatDate(endDate) }}</PageTitle>
+    <PageTitle>{{ formatDateShort(startDate) }} - {{ formatDateShort(endDate) }}</PageTitle>
     <LoadingSpinner v-if="agendaStore.updating" :value="agendaStore.progressEstimate" />
     <Button type="clear" :icon="SearchIcon" @click="router.push('/upcoming/search')" />
     <MenuButton>

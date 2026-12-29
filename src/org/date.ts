@@ -87,6 +87,11 @@ const DATE = Intl.DateTimeFormat(undefined, {
   year: 'numeric',
 })
 
+const DATE_SHORT = Intl.DateTimeFormat(undefined, {
+  day: 'numeric',
+  month: 'numeric',
+})
+
 const MONTH_AND_YEAR = Intl.DateTimeFormat(undefined, {
   month: 'long',
   year: 'numeric',
@@ -98,6 +103,10 @@ export function formatDateWithWeekDay(date: Date) {
 
 export function formatDate(date: Date) {
   return DATE.format(date)
+}
+
+export function formatDateShort(date: Date) {
+  return DATE_SHORT.format(date)
 }
 
 export function formatMonthAndYear(date: Date) {
