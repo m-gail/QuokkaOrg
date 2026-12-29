@@ -2,6 +2,7 @@ package com.github.mgail;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import com.getcapacitor.BridgeActivity;
 
@@ -11,5 +12,6 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(DirectoryPickerPlugin.class);
         registerPlugin(MaterialColor.class);
         super.onCreate(savedInstanceState);
+        getBridge().getWebView().setOverScrollMode(View.OVER_SCROLL_NEVER);
     }
 }
