@@ -12,18 +12,30 @@ const colorClass = computed(
 )
 </script>
 <template>
-  <button :class="['chip event-badge small no-padding', colorClass]">
-    {{ title }}
-  </button>
+  <div :class="['event-badge', colorClass]">
+    <div class="event-badge-text">
+      {{ title }}
+    </div>
+  </div>
 </template>
 
-<style>
+<style scoped>
 .event-badge {
+  display: block;
   overflow: hidden;
+  white-space: nowrap;
   max-width: 100%;
   width: 100%;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  display: block;
+  border-radius: 0.25rem;
+  padding: 0.25rem;
+  font-size: 0.7rem;
+  height: auto;
+  box-sizing: border-box;
+}
+
+.event-badge-text {
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent);
 }
 </style>

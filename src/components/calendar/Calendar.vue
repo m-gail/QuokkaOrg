@@ -27,7 +27,7 @@ function onClick(day: Date) {
 
 <template>
   <Flex col fill-parent>
-    <Grid cols="7" center>
+    <Grid cols="7" center gap="1">
       <WeekdayHeader v-for="index in 7" :key="index" :weekday="index - 1" />
       <DayItem
         v-for="day in currentPageItems"

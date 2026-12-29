@@ -6,7 +6,7 @@ const { weekday } = defineProps<{ weekday: number }>()
 const WEEKDAY_NAMES = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 </script>
 <template>
-  <Flex padding="2" center>
+  <Flex padding="4" center>
     <Text weight="bold">{{ WEEKDAY_NAMES[weekday] }}</Text>
   </Flex>
 </template>

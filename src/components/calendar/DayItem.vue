@@ -20,12 +20,12 @@ function onChange(day: Date) {
 }
 
 const dateClasses = computed(() =>
-  cls([!currentMonth && 'opacity-40', isToday && 'on-primary-text bold primary tiny-padding']),
+  cls([!currentMonth && 'opacity-40', isToday && 'on-primary-text bold primary today']),
 )
 </script>
 <template>
   <ButtonBase class="wrapper" type="clear" @click="() => onChange(day)">
-    <Flex gap="1" col center fill-parent>
+    <Flex gap="1" col align-center fill-parent>
       <span :class="dateClasses">{{ day.getDate() }}</span>
       <EventBadge
         v-for="event in events"
@@ -40,6 +40,10 @@ const dateClasses = computed(() =>
 .wrapper {
   height: 100%;
   width: 100%;
+}
+
+.today {
+  padding: 0 0.25rem;
 }
 
 .opacity-40 {
