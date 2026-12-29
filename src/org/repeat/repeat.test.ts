@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import type { Agenda, AgendaEvent, AgendaRepeat } from '../types'
 import { expandRepeats } from './repeats'
-import { dateFromEvent } from '../../app/common/date'
+import { dateFromEvent } from '../date'
 
 const DAY_1 = '2026-11-10'
 const DAY_2 = '2026-10-04'

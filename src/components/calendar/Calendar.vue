@@ -3,7 +3,7 @@ import {
   formatIsoDate,
   isSameDay,
   now
-} from '@/app/common/date'
+} from '@/org/date'
 import { computed } from 'vue'
 import Flex from '../Flex.vue'
 import Grid from '../Grid.vue'

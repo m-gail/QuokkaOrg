@@ -6,7 +6,7 @@ import SettingsIcon from '@/components/icons/SettingsIcon.vue'
 import { MaterialColor } from '@/components/materialColor'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { onMounted } from 'vue'
-import { formatIsoDate, getStartOfMonth, now } from './common/date'
+import { formatIsoDate, getStartOfMonth, now } from '../org/date'
 
 const calendarPage = formatIsoDate(getStartOfMonth(now()))
 

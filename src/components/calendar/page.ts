@@ -1,4 +1,4 @@
-import { getNextDay, getPreviousDay } from '@/app/common/date'
+import { getNextDay, getPreviousDay } from '@/org/date'
 
 export function getPageItems(page: Date) {
   const days: Date[] = []

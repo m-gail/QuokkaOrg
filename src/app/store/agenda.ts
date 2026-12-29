@@ -6,7 +6,7 @@ import { DirectoryPicker, type File } from '@/components/directoryPicker'
 import { updateAgendaCache } from '../common/agenda/cache/updateAgendaCache'
 import { refreshSingleFile, updateListDirCache } from '../common/agenda/cache/updateListDirCache'
 import { rescheduleNotifications } from '../common/agenda/notifications/schedule'
-import { now } from '../common/date'
+import { now } from '../../org/date'
 import {
   expandRepeats,
   replaceRepeatsWithNext,

@@ -5,7 +5,7 @@ import {
   type LocalNotificationSchema,
   type PendingLocalNotificationSchema,
 } from '@capacitor/local-notifications'
-import { dateFromEvent, getNextDay, getNextMonth, getPreviousDay, now } from '../../date'
+import { dateFromEvent, getNextDay, getNextMonth, getPreviousDay, now } from '../../../../org/date'
 import { generateInternalId } from '../helper'
 
 type SchedulableEvent = AgendaEvent & {

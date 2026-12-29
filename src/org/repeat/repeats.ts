@@ -5,7 +5,7 @@ import {
   getNextMonth,
   getNextWeek,
   getNextYear,
-} from '../../app/common/date'
+} from '../date'
 import { filterAgenda, type AgendaDayFilter, type AgendaEventFilter } from '../filter/filterAgenda'
 import { mergeAgendas } from '../merge'
 import type { Agenda, AgendaRepeat } from '../types'

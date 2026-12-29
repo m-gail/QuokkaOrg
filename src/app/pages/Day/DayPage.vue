@@ -6,7 +6,7 @@ import {
   getDateRange,
   getNextDay,
   getPreviousDay,
-} from '@/app/common/date'
+} from '@/org/date'
 import { useAgendaStore } from '@/app/store/agenda'
 import { useSettingsStore } from '@/app/store/settings'
 import Button from '@/components/Button.vue'

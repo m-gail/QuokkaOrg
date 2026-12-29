@@ -1,4 +1,4 @@
-import { formatIsoDate } from '@/app/common/date'
+import { formatIsoDate } from '@/org/date'
 import type { CalendarEvent } from './types'
 
 export function isEventOnDay(event: CalendarEvent, day: Date) {

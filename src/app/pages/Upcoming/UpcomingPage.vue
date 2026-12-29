@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AgendaView from '@/app/common/components/AgendaView.vue'
-import { formatDate, getDateRange, now } from '@/app/common/date'
+import { formatDate, getDateRange, now } from '@/org/date'
 import { useAgendaStore } from '@/app/store/agenda'
 import { useSettingsStore } from '@/app/store/settings'
 import Button from '@/components/Button.vue'

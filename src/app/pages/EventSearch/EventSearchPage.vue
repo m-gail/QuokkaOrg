@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { generateInternalId, getBreadcrumbs } from '@/app/common/agenda/helper'
-import { dateFromEvent, formatDate } from '@/app/common/date'
+import { dateFromEvent, formatDate } from '@/org/date'
 import { useAgendaStore } from '@/app/store/agenda'
 import Breadcrumbs from '@/components/Breadcrumbs.vue'
 import ButtonBase from '@/components/ButtonBase.vue'

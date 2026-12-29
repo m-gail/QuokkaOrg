@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Card from '@/components/Card.vue'
 import type { AgendaDay } from '@/org/types'
-import { formatDateWithWeekDay, getDayDiff } from '../date'
+import { formatDateWithWeekDay, getDayDiff } from '../../../org/date'
 import AgendaEventsList from './AgendaEventsList.vue'
 import { computed } from 'vue'
 

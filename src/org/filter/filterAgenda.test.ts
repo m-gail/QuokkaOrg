@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { filterAgenda, type AgendaDayFilter } from './filterAgenda'
 import type { Agenda, AgendaEvent } from '../types'
-import { dateFromEvent } from '../../app/common/date'
+import { dateFromEvent } from '../date'
 
 const EVENT_1: AgendaEvent = {
   breadcrumbs: ['Event 1'],
