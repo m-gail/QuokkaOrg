@@ -35,7 +35,7 @@ const colorClass = computed(
 
 .event-badge-text {
   width: 100%;
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 0.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 0.5rem), transparent);
 }
 </style>
