@@ -1,4 +1,4 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'com.github.mgail',
@@ -6,9 +6,12 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   plugins: {
     LocalNotifications: {
-      smallIcon: "ic_notification"
-    }
-  }
-};
+      smallIcon: 'ic_notification',
+    },
+    SystemBars: {
+      insetsHandling: 'css',
+    },
+  },
+}
 
-export default config;
+export default config

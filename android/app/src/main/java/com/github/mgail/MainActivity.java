@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -12,6 +13,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(DirectoryPickerPlugin.class);
         registerPlugin(MaterialColor.class);
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         getBridge().getWebView().setOverScrollMode(View.OVER_SCROLL_NEVER);
     }
 }
